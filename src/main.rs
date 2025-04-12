@@ -5,6 +5,7 @@
 //
 
 use rand::Rng;
+use std::env;
 
 struct Planet {
     x_pos: f64,
@@ -31,10 +32,7 @@ impl Planet {
     fn get_pos_data(&self) -> (f64, f64, u64) {
         (self.x_pos, self.y_pos, self.mass)
     }
-    fn get_vel_data(&self) -> (f64, f64) {
-        (self.x_vel, self.y_vel)
-    }
-    fn repr(&self) {
+    fn _repr(&self) {
         println!("x_pos: {0}", self.x_pos);
         println!("y_pos: {0}", self.y_pos);
         println!("x_vel: {0}", self.x_vel);
@@ -68,13 +66,19 @@ impl Planet {
 }
 
 fn main() {
-    let planet_count: u32 = 100;
+    let args: Vec<_> = env::args().collect();
+    let planet_count: u32;
+    if args.len() != 2 {
+        planet_count = 100
+    } else {
+        planet_count = args[1].parse::<u32>().unwrap();
+    }
     let mut planet_vec: Vec<Planet> = (0..planet_count).map(|_| Planet::new()).collect();
     let dt = 0.01;
     let mut max_x_vel: f64 = 0.0;
     let mut max_y_vel: f64 = 0.0;
-    for x in 0..10000 {
-        println!("step {}", x);
+    for _x in 0..10000 {
+        //        println!("step {}", x);
         for i in 0..planet_count {
             // Split: create the "other planets" before mutably borrowing the current one
             let other_planets: Vec<_> = planet_vec
